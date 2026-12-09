@@ -31,40 +31,25 @@ document.getElementById('theme-toggle').addEventListener('click', () => {
   refreshIcon();
 });
 
-// Scroll-driven hero fade
-(function () {
-  const hero = document.querySelector('.hero');
-  if (!hero) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let ticking = false;
-  function update() {
-    const h = hero.offsetHeight;
-    const y = Math.max(0, Math.min(1, window.scrollY / (h * 0.8)));
-    const eased = 1 - Math.pow(1 - y, 2);
-    hero.style.opacity = String(1 - eased * 0.92);
-    hero.style.transform = 'translate3d(0,' + (-eased * 32) + 'px,0)';
-    ticking = false;
-  }
-  window.addEventListener('scroll', () => {
-    if (!ticking) { requestAnimationFrame(update); ticking = true; }
-  }, { passive: true });
-  update();
-})();
-
-// MENA background map (Natural Earth via world-atlas)
+// Hero map (Natural Earth via world-atlas): the region in brick, Yemen lit in amber.
+// Drawn once into the hero; redrawn only when the hero changes size.
 (function () {
   if (!window.d3 || !window.topojson) return;
-  const svg = d3.select('#mena-map');
+  const node = document.getElementById('mena-map');
+  if (!node) return;
+  const svg = d3.select(node);
+  const rtl = document.documentElement.dir === 'rtl';
   const focus = new Set(['887']); // Yemen
-  const mena = new Set(['504','012','788','434','818','732','376','275','422','760','400','368','364','682','887','512','784','634','048','414']);
   const pins = [{ name: 'صنعاء', ll: [44.21, 15.35] }];
-  let land = null, proj = null, markLayer = null, mark = null;
+  // Levant, Arabian Peninsula and the Gulf: the part of the region the work is about
+  const box = { type: 'Feature', geometry: { type: 'MultiPoint', coordinates: [[25, 11], [62, 40]] } };
+  let land = null, proj = null, markLayer = null, mark = null, W = 0, H = 0;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   function inMap(loc) {
     return !!loc && Number.isFinite(loc.lat) && Number.isFinite(loc.lon) &&
-      loc.lat >= 12 && loc.lat <= 41 && loc.lon >= -17 && loc.lon <= 62;
+      loc.lat >= 10 && loc.lat <= 42 && loc.lon >= 20 && loc.lon <= 64;
   }
-  // Brief marker: accent ring + dot + label; old one fades out, new one fades in
+  // Brief marker: ring + dot + label; old one fades out, new one fades in
   function drawMark(animate) {
     if (!markLayer || !proj) return;
     const fade = animate && !reduceMotion.matches;
@@ -77,12 +62,11 @@ document.getElementById('theme-toggle').addEventListener('click', () => {
     g.append('circle').attr('class', 'bm-pulse').attr('r', 8);
     g.append('circle').attr('class', 'bm-dot').attr('r', 3.5);
     if (mark.label) {
-      // Left of the point on English, right of it on Arabic; flip if it would leave the screen
       const t = g.append('text').attr('class', 'bm-label').attr('y', 5).style('direction', 'ltr').text(mark.label);
       const len = t.node().getComputedTextLength() || 0;
-      let left = document.documentElement.dir !== 'rtl';
+      let left = !rtl;
       if (left && x - 14 - len < 8) left = false;
-      else if (!left && x + 14 + len > innerWidth - 8) left = true;
+      else if (!left && x + 14 + len > W - 8) left = true;
       t.attr('x', left ? -14 : 14).attr('text-anchor', left ? 'end' : 'start');
     }
     if (fade) g.style('opacity', 0).transition().duration(300).style('opacity', 1);
@@ -103,40 +87,41 @@ document.getElementById('theme-toggle').addEventListener('click', () => {
   };
   function draw() {
     if (!land) return;
-    const w = innerWidth, h = innerHeight;
-    svg.attr('viewBox', '0 0 ' + w + ' ' + h).selectAll('*').remove();
-    const box = { type: 'Feature', geometry: { type: 'MultiPoint', coordinates: [[-17, 12], [62, 41]] } };
-    proj = d3.geoMercator().fitExtent([[w * 0.04, h * 0.08], [w * 0.96, h * 0.95]], box);
+    const r = node.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    W = r.width; H = r.height;
+    svg.attr('viewBox', '0 0 ' + W + ' ' + H).selectAll('*').remove();
+    // Wide screens: the map takes the side opposite the text. Narrow screens: the lower part of the band.
+    const wide = W > 820;
+    const ext = wide
+      ? (rtl ? [[W * -0.02, H * 0.06], [W * 0.5, H * 0.96]] : [[W * 0.44, H * 0.06], [W * 0.98, H * 0.96]])
+      : [[W * 0.04, H - Math.min(H * 0.42, W * 0.95)], [W * 0.96, H * 0.99]];
+    proj = d3.geoMercator().fitExtent(ext, box);
     const path = d3.geoPath(proj);
-    const defs = svg.append('defs');
-    // On narrow screens text spans the full width, so the veil is wider and stronger
-    const narrow = w <= 820;
-    const grad = defs.append('radialGradient').attr('id', 'veil-g')
-      .attr('cx', narrow ? '50%' : document.documentElement.dir === 'rtl' ? '62%' : '38%')
-      .attr('cy', '50%').attr('r', narrow ? '90%' : '65%');
-    grad.append('stop').attr('offset', '0%').style('stop-color', 'var(--paper)').attr('stop-opacity', narrow ? 0.7 : 0.6);
-    grad.append('stop').attr('offset', '100%').style('stop-color', 'var(--paper)').attr('stop-opacity', narrow ? 0.35 : 0);
-    svg.append('rect').attr('class', 'sea').attr('width', w).attr('height', h);
-    svg.append('path').attr('class', 'grat').attr('d', path(d3.geoGraticule().step([10, 10])()));
+    svg.append('path').attr('class', 'grat').attr('d', path(d3.geoGraticule().step([5, 5])()));
     svg.append('g').selectAll('path').data(land.features).join('path')
-      .attr('class', d => 'land' + (focus.has(String(d.id)) ? ' focus' : mena.has(String(d.id)) ? ' mena' : ''))
+      .attr('class', d => 'land' + (focus.has(String(d.id)) ? ' focus' : ''))
       .attr('d', path);
     const g = svg.append('g');
     pins.forEach(p => {
       const [x, y] = proj(p.ll);
-      g.append('circle').attr('class', 'pin-ring').attr('cx', x).attr('cy', y).attr('r', 7);
-      g.append('circle').attr('class', 'pin').attr('cx', x).attr('cy', y).attr('r', 2.5);
-      g.append('text').attr('class', 'pin-label').attr('x', x + 11).attr('y', y + 5).text(p.name);
+      g.append('circle').attr('class', 'pin-ring').attr('cx', x).attr('cy', y).attr('r', 5);
+      g.append('circle').attr('class', 'pin').attr('cx', x).attr('cy', y).attr('r', 2);
+      // The label always reads to the right of the pin; in a right-to-left page that means anchoring its end
+      g.append('text').attr('class', 'pin-label').attr('x', x + 10).attr('y', y + 5)
+        .attr('text-anchor', rtl ? 'end' : 'start').text(p.name);
     });
     markLayer = svg.append('g').attr('class', 'brief-mark');
     try { drawMark(false); } catch (e) {}
-    svg.append('rect').attr('width', w).attr('height', h).attr('fill', 'url(#veil-g)');
   }
   fetch('/assets/data/countries-110m.json')
     .then(r => r.json())
     .then(topo => { land = topojson.feature(topo, topo.objects.countries); draw(); })
     .catch(() => {});
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
+  let rt;
+  const redraw = () => { clearTimeout(rt); rt = setTimeout(draw, 120); };
+  if (window.ResizeObserver) new ResizeObserver(redraw).observe(node);
+  else addEventListener('resize', redraw);
 })();
 
 // Ask me about Yemen panel
