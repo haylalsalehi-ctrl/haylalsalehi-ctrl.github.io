@@ -55,9 +55,9 @@ document.getElementById('theme-toggle').addEventListener('click', () => {
 (function () {
   if (!window.d3 || !window.topojson) return;
   const svg = d3.select('#mena-map');
-  const focus = new Set(['887', '422']); // Yemen, Lebanon
+  const focus = new Set(['887']); // Yemen
   const mena = new Set(['504','012','788','434','818','732','376','275','422','760','400','368','364','682','887','512','784','634','048','414']);
-  const pins = [{ name: 'صنعاء', ll: [44.21, 15.35] }, { name: 'بيروت', ll: [35.50, 33.89] }];
+  const pins = [{ name: 'صنعاء', ll: [44.21, 15.35] }];
   let land = null, proj = null, markLayer = null, mark = null;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   function inMap(loc) {
