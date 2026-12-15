@@ -80,10 +80,18 @@ html[dir="rtl"] .skip-link { left: auto; right: 0; }
   position: sticky; top: 0; z-index: 50;
   background: color-mix(in oklab, var(--gypsum) 94%, transparent);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--rule);
+}
+/* A frieze of small arched windows in qamariya glass colours (ruby, amber, indigo, emerald) */
+.topbar::after {
+  content: ""; display: block; height: 7px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 7'><path fill='%23b3343a' d='M1.50 6V3.75A3.75 3.75 0 0 1 9.00 3.75V6Z'/><path fill='%23e0a526' d='M12.00 6V3.75A3.75 3.75 0 0 1 19.50 3.75V6Z'/><path fill='%232c3e8f' d='M22.50 6V3.75A3.75 3.75 0 0 1 30.00 3.75V6Z'/><path fill='%232f7d5b' d='M33.00 6V3.75A3.75 3.75 0 0 1 40.50 3.75V6Z'/><rect y='6' width='42' height='1' fill='%2346281c'/></svg>") repeat-x 0 0 / 42px 7px;
 }
 .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-.mark { font-family: var(--serif); font-size: 20px; color: var(--basalt); text-decoration: none; }
+.mark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 20px; color: var(--basalt); text-decoration: none; }
+/* Qamariya: a half-moon window of coloured glass set in white plaster tracery */
+.qm { width: 34px; height: 22px; flex: none; overflow: visible; }
+.qm .g { stroke: var(--gypsum); stroke-width: 1.3; stroke-linejoin: round; }
+.qm .f { fill: none; stroke: var(--basalt-2); stroke-width: 1.2; }
 .nav-links { display: flex; align-items: center; gap: 26px; }
 .nav-sections { display: contents; }
 .nav-links a { color: var(--basalt-2); text-decoration: none; font-size: 14px; }
