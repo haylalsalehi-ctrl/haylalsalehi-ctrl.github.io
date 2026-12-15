@@ -83,10 +83,11 @@
 </script>
 
 <link rel="stylesheet" href="/assets/fonts/fonts.css" />
-<script src="/assets/js/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i"></script>
-<script src="/assets/js/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67"></script>
+<script defer src="/assets/js/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i"></script>
+<script defer src="/assets/js/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67"></script>
 
 <link rel="stylesheet" href="/style.css" />
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}})();</script>
 </head>
 <body>
 
@@ -98,9 +99,9 @@
     <nav class="nav-links" aria-label="القائمة الرئيسية">
       <div class="nav-sections" id="nav-sections">
         <a href="#about">نبذة</a>
-        <a href="#research">البحث</a>
         <a href="#expertise">التخصص</a>
         <a href="#experience">الخبرة</a>
+        <a href="#research">البحث</a>
         <a href="#teaching">التدريس</a>
         <a href="#funding">التمويل</a>
       </div>
@@ -151,6 +152,60 @@
         <p>هائل الصالحي باحث ومحلل متخصص في الشأن اليمني وقضايا الشرق الأوسط وشمال أفريقيا، يُعدّ أطروحة الدكتوراه في جامعة ويسترن بمدينة لندن في مقاطعة أونتاريو الكندية. عمل محللًا للأزمات لدى منظمة ميرسي كور (<bdi lang="en">Mercy Corps</bdi>) بين عامَي 2021 و2023، فأعدّ تحليلات للنزاعات وتقارير للإنذار المبكر استرشدت بها البرامج الإنسانية في اليمن وفي دول أخرى من المنطقة.</p>
         <p>ويعتمد في أبحاثه على المناهج الكمية، مستخدمًا برامج <bdi lang="en">R</bdi> و<bdi lang="en">Python</bdi> و<bdi lang="en">Stata</bdi>، ويوظّف التجارب المسحية والنمذجة الإحصائية والتحليل الجغرافي المكاني لدراسة الحروب الأهلية والعنف السياسي وإعادة الإدماج بعد انتهاء النزاعات. وتتناول أطروحته دبلوماسية الجماعات المتمردة، أي متى ولماذا تلجأ الجماعات المسلحة من غير الدول إلى التفاوض بدلًا من التصعيد، معتمدًا على قواعد بيانات عالمية للنزاعات وتجربة مسحية أُجريت في بلدين.</p>
         <p>وإلى جانب عمله في ميرسي كور، عمل مع منظمة <bdi lang="en">ACAPS</bdi> والمركز اليمني للسياسات (<bdi lang="en">Yemen Policy Center</bdi>) ومركز مرونة المعلومات (<bdi lang="en">Centre for Information Resilience</bdi>)، وأجرى أبحاثًا ميدانية في اليمن. والعربية لغته الأم، ويقدّم للمنظمات الإنسانية ومراكز الأبحاث ووسائل الإعلام تحليلات للأزمات وقراءات سياسية للشأن اليمني وقضايا المنطقة، إضافة إلى الأدلة التي تحتاجها لتصميم برامجها في البيئات الهشة والمتأثرة بالنزاعات.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="expertise">
+    <div class="wrap block-grid">
+      <div class="block-side">
+        <h2>مجالات الخبرة</h2>
+        <p>للصحفيين والمنظمات غير الحكومية ومراكز السياسات: المجالات التي أبحث فيها وأكتب عنها وأعلّق عليها.</p>
+      </div>
+      <dl class="topics">
+        <div>
+          <dt>النزاع والسياسة في اليمن</dt>
+          <dd>الحرب الأهلية في اليمن، وجماعة الحوثيين، والتدخل العسكري الذي تقوده السعودية، وقد كان موضوع رسالتي للماجستير في الجامعة اللبنانية الأمريكية.</dd>
+        </div>
+        <div>
+          <dt>تحليل الأزمات الإنسانية</dt>
+          <dd>تحليل النزاعات وإعداد تقارير الإنذار المبكر لدعم البرامج الإنسانية في اليمن، خلال عملي محللًا للأزمات لدى منظمة ميرسي كور بين عامَي 2021 و2023.</dd>
+        </div>
+        <div>
+          <dt>السياسات والتنمية في اليمن</dt>
+          <dd>تحليلات تنموية للمركز اليمني للسياسات، وأبحاث عن اليمن لمركز مرونة المعلومات.</dd>
+        </div>
+        <div>
+          <dt>النزاعات والحكم في المنطقة</dt>
+          <dd>دبلوماسية الجماعات المتمردة والجماعات المسلحة من غير الدول، والقمع والعنف السياسي في تونس والمغرب، وإعادة المتعاونين السابقين مع تنظيم داعش إلى بلدانهم.</dd>
+        </div>
+        <div>
+          <dt>البحث الميداني</dt>
+          <dd>أبحاث ميدانية في اليمن.</dd>
+        </div>
+        <div>
+          <dt>اللغات</dt>
+          <dd>العربية لغتي الأم، وأعتمد على المصادر العربية وأجري المقابلات وأتعامل مع وسائل الإعلام بالعربية.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="wrap block-grid">
+      <div class="block-side">
+        <h2>الخبرة</h2>
+        <p>أبحاث وتحليلات للسياسات حول النزاع في اليمن ولبنان وعدم الاستقرار السياسي في الشرق الأوسط وشمال أفريقيا.</p>
+      </div>
+      <div class="rows">
+        <div class="row"><span class="row-when">2026</span><div class="row-what">مساعد باحث<span class="row-org">د. سيباستيان فايخو فيرا، جامعة ويسترن</span></div><span class="row-end">أكاديمي</span></div>
+        <div class="row"><span class="row-when">2024</span><div class="row-what">محلل في مجال التنمية<span class="row-org">المركز اليمني للسياسات</span></div><span class="row-end">سياسات</span></div>
+        <div class="row"><span class="row-when">2023–2024</span><div class="row-what">مساعد باحث<span class="row-org">د. سيباستيان فايخو فيرا، جامعة ويسترن</span></div><span class="row-end">أكاديمي</span></div>
+        <div class="row"><span class="row-when">2023–2024</span><div class="row-what">باحث في الشأن اليمني<span class="row-org">مركز مرونة المعلومات</span></div><span class="row-end">بحث</span></div>
+        <div class="row"><span class="row-when">2021–2023</span><div class="row-what">محلل أزمات<span class="row-org">منظمة ميرسي كور</span></div><span class="row-end">عمل إنساني</span></div>
+        <div class="row"><span class="row-when">2021</span><div class="row-what">باحث<span class="row-org"><bdi lang="en">ACAPS</bdi></span></div><span class="row-end">عمل إنساني</span></div>
+        <div class="row"><span class="row-when">2020–2021</span><div class="row-what">مساعد باحث في الدراسات العليا<span class="row-org">الجامعة اللبنانية الأمريكية</span></div><span class="row-end">أكاديمي</span></div>
+        <div class="row"><span class="row-when">2019</span><div class="row-what">مساعد باحث في الدراسات العليا<span class="row-org">الجامعة الأمريكية في بيروت</span></div><span class="row-end">أكاديمي</span></div>
       </div>
     </div>
   </section>
@@ -221,60 +276,6 @@
             </div>
           </li>
         </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="expertise">
-    <div class="wrap block-grid">
-      <div class="block-side">
-        <h2>مجالات الخبرة</h2>
-        <p>للصحفيين والمنظمات غير الحكومية ومراكز السياسات: المجالات التي أبحث فيها وأكتب عنها وأعلّق عليها.</p>
-      </div>
-      <dl class="topics">
-        <div>
-          <dt>النزاع والسياسة في اليمن</dt>
-          <dd>الحرب الأهلية في اليمن، وجماعة الحوثيين، والتدخل العسكري الذي تقوده السعودية، وقد كان موضوع رسالتي للماجستير في الجامعة اللبنانية الأمريكية.</dd>
-        </div>
-        <div>
-          <dt>تحليل الأزمات الإنسانية</dt>
-          <dd>تحليل النزاعات وإعداد تقارير الإنذار المبكر لدعم البرامج الإنسانية في اليمن، خلال عملي محللًا للأزمات لدى منظمة ميرسي كور بين عامَي 2021 و2023.</dd>
-        </div>
-        <div>
-          <dt>السياسات والتنمية في اليمن</dt>
-          <dd>تحليلات تنموية للمركز اليمني للسياسات، وأبحاث عن اليمن لمركز مرونة المعلومات.</dd>
-        </div>
-        <div>
-          <dt>النزاعات والحكم في المنطقة</dt>
-          <dd>دبلوماسية الجماعات المتمردة والجماعات المسلحة من غير الدول، والقمع والعنف السياسي في تونس والمغرب، وإعادة المتعاونين السابقين مع تنظيم داعش إلى بلدانهم.</dd>
-        </div>
-        <div>
-          <dt>البحث الميداني</dt>
-          <dd>أبحاث ميدانية في اليمن.</dd>
-        </div>
-        <div>
-          <dt>اللغات</dt>
-          <dd>العربية لغتي الأم، وأعتمد على المصادر العربية وأجري المقابلات وأتعامل مع وسائل الإعلام بالعربية.</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="block" id="experience">
-    <div class="wrap block-grid">
-      <div class="block-side">
-        <h2>الخبرة</h2>
-        <p>أبحاث وتحليلات للسياسات حول النزاع في اليمن ولبنان وعدم الاستقرار السياسي في الشرق الأوسط وشمال أفريقيا.</p>
-      </div>
-      <div class="rows">
-        <div class="row"><span class="row-when">2026</span><div class="row-what">مساعد باحث<span class="row-org">د. سيباستيان فايخو فيرا، جامعة ويسترن</span></div><span class="row-end">أكاديمي</span></div>
-        <div class="row"><span class="row-when">2024</span><div class="row-what">محلل في مجال التنمية<span class="row-org">المركز اليمني للسياسات</span></div><span class="row-end">سياسات</span></div>
-        <div class="row"><span class="row-when">2023–2024</span><div class="row-what">مساعد باحث<span class="row-org">د. سيباستيان فايخو فيرا، جامعة ويسترن</span></div><span class="row-end">أكاديمي</span></div>
-        <div class="row"><span class="row-when">2023–2024</span><div class="row-what">باحث في الشأن اليمني<span class="row-org">مركز مرونة المعلومات</span></div><span class="row-end">بحث</span></div>
-        <div class="row"><span class="row-when">2021–2023</span><div class="row-what">محلل أزمات<span class="row-org">منظمة ميرسي كور</span></div><span class="row-end">عمل إنساني</span></div>
-        <div class="row"><span class="row-when">2021</span><div class="row-what">باحث<span class="row-org"><bdi lang="en">ACAPS</bdi></span></div><span class="row-end">عمل إنساني</span></div>
-        <div class="row"><span class="row-when">2020–2021</span><div class="row-what">مساعد باحث في الدراسات العليا<span class="row-org">الجامعة اللبنانية الأمريكية</span></div><span class="row-end">أكاديمي</span></div>
-        <div class="row"><span class="row-when">2019</span><div class="row-what">مساعد باحث في الدراسات العليا<span class="row-org">الجامعة الأمريكية في بيروت</span></div><span class="row-end">أكاديمي</span></div>
       </div>
     </div>
   </section>
@@ -376,7 +377,7 @@
   </div>
 </footer>
 
-<script src="/site.js"></script>
+<script defer src="/site.js"></script>
 <script data-goatcounter="https://haylalsalehi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
 </body>
