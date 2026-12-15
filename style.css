@@ -210,12 +210,29 @@ html[dir="rtl"] .paper-num { font-style: normal; }
 .rows + h3.sub, .topics + h3.sub { margin-top: 56px; }
 
 /* Contact */
-.contact-lede { font-family: var(--serif); font-size: 19px; line-height: 1.65; max-width: 36em; }
-.contact-mail {
-  display: inline-block; margin-top: 28px;
-  font-family: var(--serif); font-size: var(--t-2xl); line-height: 1.2; overflow-wrap: anywhere;
+.contact-lede { font-family: var(--serif); font-size: var(--t-md); line-height: 1.7; color: var(--basalt-2); max-width: 36em; }
+/* Three calm rows, built like the Experience list: a quiet label, then the link */
+.contact-list { list-style: none; margin-top: 32px; max-width: 36em; border-top: 1px solid var(--basalt); }
+.contact-list li {
+  display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 24px;
+  align-items: baseline; border-bottom: 1px solid var(--rule);
 }
-.contact-links { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 18px; font-size: var(--t-sm); }
+.contact-label { font-size: var(--t-xs); color: var(--basalt-3); }
+.contact-list a {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  padding: 16px 0; color: var(--basalt); text-decoration: none;
+  font-family: var(--serif); font-size: var(--t-md); line-height: 1.4;
+}
+.contact-list a > span { overflow-wrap: anywhere; }
+.contact-list a::after { content: "\2192"; flex: none; font-family: var(--sans); color: var(--basalt-3); }
+html[dir="rtl"] .contact-list a::after { content: "\2190"; }
+.contact-list a:hover, .contact-list a:hover::after { color: var(--indigo); }
+.contact-list a:hover > span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+@media (prefers-reduced-motion: no-preference) {
+  .contact-list a::after { transition: transform 0.15s ease; }
+  .contact-list a:hover::after { transform: translateX(3px); }
+  html[dir="rtl"] .contact-list a:hover::after { transform: translateX(-3px); }
+}
 
 /* Footer */
 footer { border-top: 1px solid var(--rule); padding: 32px 0 44px; font-size: var(--t-xs); color: var(--basalt-3); }
@@ -266,6 +283,7 @@ html[dir="rtl"] .orig, html[dir="rtl"] .paper h4[dir="ltr"] { text-align: right;
   .topics { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .row { grid-template-columns: 84px minmax(0, 1fr); }
   .row-end { grid-column: 2; text-align: start; margin-top: 2px; }
+  .contact-list li { grid-template-columns: 84px minmax(0, 1fr); gap: 0 16px; }
   .paper { grid-template-columns: 28px minmax(0, 1fr); }
 }
 
